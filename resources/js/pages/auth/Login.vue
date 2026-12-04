@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { Form, Head } from "@inertiajs/vue3";
-import InputError from "@/components/InputError.vue";
-import PasswordInput from "@/components/PasswordInput.vue";
-import TextLink from "@/components/TextLink.vue";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
-import { store } from "@/routes/login";
-import { request } from "@/routes/password";
-import PasskeyVerify from "@/components/PasskeyVerify.vue";
+import { Form, Head } from '@inertiajs/vue3';
+import InputError from '@/components/InputError.vue';
+import PasswordInput from '@/components/PasswordInput.vue';
+import TextLink from '@/components/TextLink.vue';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
+import { store } from '@/routes/login';
+import { request } from '@/routes/password';
+import PasskeyVerify from '@/components/PasskeyVerify.vue';
 
 defineOptions({
     layout: {
-        title: "Connexion à votre compte",
+        title: 'Connexion à votre compte',
         description:
-            "Saisissez votre adresse e-mail et votre mot de passe pour vous connecter",
+            'Saisissez votre adresse e-mail et votre mot de passe pour vous connecter',
     },
 });
 

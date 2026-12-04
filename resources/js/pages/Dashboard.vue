@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { Head } from "@inertiajs/vue3";
-import { dashboard } from "@/routes";
+import { Head } from '@inertiajs/vue3';
+import { dashboard } from '@/routes';
 
 defineOptions({
     layout: {
-        breadcrumbs: [{ title: "Tableau de bord", href: dashboard() }],
+        breadcrumbs: [{ title: 'Tableau de bord', href: dashboard() }],
     },
 });
 
@@ -14,7 +14,7 @@ type Internship = {
     company_name: string;
     starts_on: string;
     ends_on: string;
-    agreement_status: "pending" | "signed";
+    agreement_status: 'pending' | 'signed';
     entries?: Entry[];
 };
 type Intern = {
@@ -25,14 +25,14 @@ type Intern = {
 };
 
 defineProps<{
-    role: "supervisor" | "intern";
+    role: 'supervisor' | 'intern';
     interns?: Intern[];
     internship?: Internship | null;
     totalHours?: number;
 }>();
 
 const statut = (s: string) =>
-    s === "signed" ? "Signée" : "En attente de signature";
+    s === 'signed' ? 'Signée' : 'En attente de signature';
 </script>
 
 <template>
@@ -62,13 +62,13 @@ const statut = (s: string) =>
                             >
                         </td>
                         <td>
-                            {{ i.internship?.company_name ?? "Aucun stage" }}
+                            {{ i.internship?.company_name ?? 'Aucun stage' }}
                         </td>
                         <td>
                             {{
                                 i.internship
                                     ? statut(i.internship.agreement_status)
-                                    : "—"
+                                    : '—'
                             }}
                         </td>
                     </tr>
