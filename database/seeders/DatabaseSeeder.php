@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Internship;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -10,16 +11,21 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
+    /** Comptes de démonstration (mot de passe : « password »). */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory()->supervisor()->create([
+            'name' => 'Superviseur',
+            'email' => 'superviseur@example.com',
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $etudiant = User::factory()->intern()->create([
+            'name' => 'Camille Étudiant',
+            'email' => 'etudiant@example.com',
+        ]);
+
+        Internship::factory()->for($etudiant, 'intern')->create([
+            'company_name' => 'Entreprise Exemple SRL',
         ]);
     }
 }
