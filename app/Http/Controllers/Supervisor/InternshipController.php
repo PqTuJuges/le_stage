@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Controllers\Supervisor;
+
+use App\Enums\AgreementStatus;
+use App\Enums\Role;
+use App\Http\Controllers\Controller;
+use App\Models\Internship;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
+
+class InternshipController extends Controller
+{
+    public function store(Request $request): RedirectResponse
+    {
+        Gate::authorize('create', Internship::class);
+
+        $data = $request->validate([
+            'user_id' => [
+                'required',
+                Rule::exists('users', 'id')->where('role', Role::Intern->value),
+                Rule::unique('internships', 'user_id'),
+            ],
+            'company_name' => ['required', 'string', 'max:255'],
+            'company_number' => ['nullable', 'string', 'max:255'],
+            'mentor_name' => ['required', 'string', 'max:255'],
+            'mentor_email' => ['required', 'email', 'max:255'],
+            'mentor_phone' => ['required', 'string', 'max:50'],
+            'starts_on' => ['required', 'date'],
+            'ends_on' => ['required', 'date', 'after_or_equal:starts_on'],
+            'already_employed' => ['boolean'],
+        ]);
+
+        Internship::create($data);
+
+        return to_route('dashboard')->with('success', 'Stage créé.');
+    }
+
+    /** Signature de la convention de stage. */
+    public function sign(Internship $internship): RedirectResponse
+    {
+        Gate::authorize('sign', $internship);
+
+        $internship->update([
+            'agreement_status' => AgreementStatus::Signed,
+            'agreement_signed_at' => now(),
+        ]);
+
+        return to_route('dashboard')->with('success', 'Convention signée.');
+    }
+}
