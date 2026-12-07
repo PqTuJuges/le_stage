@@ -62,7 +62,7 @@ test('un superviseur voit le tableau de bord des étudiants', function () {
 /* ---------- Actions interdites au superviseur ---------- */
 
 test('un superviseur ne peut pas encoder d\'heures de stage', function () {
-    $stage = Internship::factory()->create();
+    $stage = Internship::factory()->signed()->create();
 
     $this->actingAs($this->supervisor)
         ->post(route('intern.entries.store', $stage), [

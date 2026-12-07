@@ -27,6 +27,7 @@ class InternshipController extends Controller
                 ->get(),
         ]);
     }
+
     public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', Internship::class);
@@ -49,7 +50,9 @@ class InternshipController extends Controller
 
         Internship::create($data);
 
-        return to_route('dashboard')->with('success', 'Stage créé.');
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Stage créé.']);
+
+        return to_route('dashboard');
     }
 
     /** Signature de la convention de stage. */
@@ -62,6 +65,8 @@ class InternshipController extends Controller
             'agreement_signed_at' => now(),
         ]);
 
-        return to_route('dashboard')->with('success', 'Convention signée.');
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Convention signée.']);
+
+        return to_route('dashboard');
     }
 }

@@ -21,6 +21,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Droits des étudiants : encodage des heures de stage.
     Route::middleware('role:intern')->prefix('etudiant')->name('intern.')->group(function () {
+        Route::get('journal', [JournalEntryController::class, 'index'])->name('journal.index');
+        Route::get('journal/encoder', [JournalEntryController::class, 'create'])->name('entries.create');
         Route::post('stages/{internship}/journees', [JournalEntryController::class, 'store'])->name('entries.store');
         Route::patch('journees/{entry}', [JournalEntryController::class, 'update'])->name('entries.update');
         Route::delete('journees/{entry}', [JournalEntryController::class, 'destroy'])->name('entries.destroy');

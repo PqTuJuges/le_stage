@@ -32,15 +32,39 @@ class Internship extends Model
         ];
     }
 
-    /** Le stagiaire (rôle « intern » dans le diagramme). */
+    /**
+     * Le stagiaire (rôle « intern » dans le diagramme).
+     *
+     * @return BelongsTo<User, $this>
+     */
     public function intern(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    /** Les journées encodées (rôle « entries »). */
+    /**
+     * Les journées encodées (rôle « entries »).
+     *
+     * @return HasMany<JournalEntry, $this>
+     */
     public function entries(): HasMany
     {
         return $this->hasMany(JournalEntry::class);
+    }
+
+    /**
+     * Résumé envoyé au front.
+     *
+     * @return array<string, mixed>
+     */
+    public function toSummary(): array
+    {
+        return [
+            'id' => $this->id,
+            'companyName' => $this->company_name,
+            'startsOn' => $this->starts_on->toDateString(),
+            'endsOn' => $this->ends_on->toDateString(),
+            'agreementSigned' => $this->agreement_status === AgreementStatus::Signed,
+        ];
     }
 }
