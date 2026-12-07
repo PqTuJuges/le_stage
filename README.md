@@ -30,15 +30,15 @@ Comptes de démonstration (mot de passe : `password`) :
 
 ## Rôles et droits
 
-| Action                                         | Superviseur | Étudiant                    |
-| ---------------------------------------------- | :---------: | :-------------------------: |
-| Se connecter, gérer son profil                 |     oui     |             oui             |
-| Créer un compte étudiant                       |     oui     |             non             |
-| Créer un stage                                 |     oui     |             non             |
-| Signer une convention (une seule fois)         |     oui     |             non             |
-| Voir le tableau de bord global                 |     oui     |             non             |
-| Voir « Mon journal » / « Encoder une journée » |     non     |             oui             |
-| Encoder, modifier, supprimer des heures        |     non     | oui, sur son propre stage   |
+| Action                                         | Superviseur |         Étudiant          |
+| ---------------------------------------------- | :---------: | :-----------------------: |
+| Se connecter, gérer son profil                 |     oui     |            oui            |
+| Créer un compte étudiant                       |     oui     |            non            |
+| Créer un stage                                 |     oui     |            non            |
+| Signer une convention (une seule fois)         |     oui     |            non            |
+| Voir le tableau de bord global                 |     oui     |            non            |
+| Voir « Mon journal » / « Encoder une journée » |     non     |            oui            |
+| Encoder, modifier, supprimer des heures        |     non     | oui, sur son propre stage |
 
 Toute action interdite renvoie une erreur **403** ; un visiteur non connecté est redirigé vers la page de connexion.
 
@@ -57,11 +57,11 @@ Où c'est implémenté :
 
 Elles sont implémentées dans `app/Http/Requests/Journal/StoreJournalEntryRequest.php` et testées dans `tests/Feature/Journal/JournalRulesTest.php`.
 
-| Règle  | Énoncé                                                                      | Erreur renvoyée        |
-| ------ | --------------------------------------------------------------------------- | ---------------------- |
-| **R1** | La convention de stage doit être signée avant d'encoder des heures.         | `agreement`            |
-| **R2** | La journée doit se situer dans la période du stage (début et fin inclus).   | `worked_on`            |
-| **R3** | Une seule entrée par jour et par stage.                                     | `worked_on`            |
+| Règle  | Énoncé                                                                    | Erreur renvoyée |
+| ------ | ------------------------------------------------------------------------- | --------------- |
+| **R1** | La convention de stage doit être signée avant d'encoder des heures.       | `agreement`     |
+| **R2** | La journée doit se situer dans la période du stage (début et fin inclus). | `worked_on`     |
+| **R3** | Une seule entrée par jour et par stage.                                   | `worked_on`     |
 
 Les règles sont des erreurs de validation (la page est réaffichée avec le message), à ne pas confondre avec les droits d'accès (403). La contrainte d'unicité `(internship_id, worked_on)` existe aussi en base comme filet de sécurité pour R3.
 
