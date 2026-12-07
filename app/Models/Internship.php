@@ -3,13 +3,13 @@
 namespace App\Models;
 
 use App\Enums\AgreementStatus;
+use Carbon\Carbon;
 use Database\Factories\InternshipFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Carbon\Carbon;
 
 /**
  * @property int $id
@@ -20,7 +20,6 @@ use Carbon\Carbon;
  * @property AgreementStatus $agreement_status
  * @property Carbon|null $agreement_signed_at
  */
-
 #[Fillable([
     'user_id',
     'company_name',

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Journal\StoreJournalEntryRequest;
 use App\Models\Internship;
 use App\Models\JournalEntry;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -20,7 +21,7 @@ class JournalEntryController extends Controller
     /** « Mon journal » : les journées de l'étudiant, la plus récente en premier. */
     public function index(Request $request): Response
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         $internship = $user->internship;
@@ -29,11 +30,11 @@ class JournalEntryController extends Controller
             'internship' => $internship?->toSummary(),
             'entries' => $internship
                 ? $internship->entries()
-                ->orderByDesc('worked_on')
-                ->get()
-                ->map(fn(JournalEntry $entry) => $entry->toRow())
-                ->values()
-                ->all()
+                    ->orderByDesc('worked_on')
+                    ->get()
+                    ->map(fn (JournalEntry $entry) => $entry->toRow())
+                    ->values()
+                    ->all()
                 : [],
             'totalHours' => $internship ? (float) $internship->entries()->sum('hours') : 0.0,
             'createUrl' => route('intern.entries.create', absolute: false),
@@ -43,7 +44,7 @@ class JournalEntryController extends Controller
     /** « Encoder une journée » : formulaire. */
     public function create(Request $request): Response|RedirectResponse
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = $request->user();
 
         $internship = $user->internship;
@@ -57,7 +58,7 @@ class JournalEntryController extends Controller
             'storeUrl' => route('intern.entries.store', $internship, false),
             'journalUrl' => route('intern.journal.index', absolute: false),
             'locations' => collect(Location::cases())
-                ->map(fn(Location $location) => ['value' => $location->value, 'label' => $location->label()])
+                ->map(fn (Location $location) => ['value' => $location->value, 'label' => $location->label()])
                 ->all(),
         ]);
     }

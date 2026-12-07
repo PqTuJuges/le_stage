@@ -15,7 +15,6 @@ use Illuminate\Support\Carbon;
  * @property Location $location
  * @property string $hours
  */
-
 #[Fillable(['internship_id', 'worked_on', 'hours', 'location', 'tasks'])]
 class JournalEntry extends Model
 {
