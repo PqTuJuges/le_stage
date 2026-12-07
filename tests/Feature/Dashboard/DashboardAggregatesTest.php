@@ -37,7 +37,7 @@ test('le tableau de bord du superviseur agrège les stages et les heures', funct
             ->where('internships.0.lastEntryOn', '2026-03-09')
             ->where('internships.0.signUrl', null)
             ->where('internships.1.entriesCount', 0)
-            ->where('internships.1.hours', 0.0)
+            ->where('internships.1.hours', 0)
             ->where('internships.1.lastEntryOn', null)
             ->where('internships.1.signUrl', route('supervisor.internships.sign', $stageB, false))
         );
@@ -48,7 +48,7 @@ test('le tableau de bord du superviseur est vide sans données', function () {
         ->get(route('dashboard'))
         ->assertInertia(fn (Assert $page) => $page
             ->where('stats.interns', 0)
-            ->where('stats.totalHours', 0.0)
+            ->where('stats.totalHours', 0)
             ->has('internships', 0)
         );
 });
@@ -100,7 +100,7 @@ test('le tableau de bord de l\'étudiant sans stage affiche des totaux à zéro'
         ->assertInertia(fn (Assert $page) => $page
             ->where('internship', null)
             ->where('stats.entriesCount', 0)
-            ->where('stats.totalHours', 0.0)
+            ->where('stats.totalHours', 0)
             ->where('stats.lastEntryOn', null)
         );
 });

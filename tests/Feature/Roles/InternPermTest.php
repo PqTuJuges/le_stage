@@ -80,6 +80,9 @@ test('un étudiant ne peut pas créer de stage', function () {
 });
 
 test('un étudiant ne peut pas signer la convention de son propre stage', function () {
+    // Le beforeEach crée un stage signé : on le remet en attente pour ce test.
+    $this->stage->update(['agreement_status' => AgreementStatus::Pending, 'agreement_signed_at' => null]);
+
     $this->actingAs($this->etudiant)
         ->patch(route('supervisor.internships.sign', $this->stage))
         ->assertForbidden();
