@@ -24,8 +24,28 @@ class JournalEntry extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<Internship, $this>
+     */
     public function internship(): BelongsTo
     {
         return $this->belongsTo(Internship::class);
+    }
+
+    /**
+     * Représentation envoyée au front (dates en AAAA-MM-JJ, heures en nombre).
+     *
+     * @return array<string, mixed>
+     */
+    public function toRow(): array
+    {
+        return [
+            'id' => $this->id,
+            'workedOn' => $this->worked_on->toDateString(),
+            'hours' => (float) $this->hours,
+            'location' => $this->location->value,
+            'locationLabel' => $this->location->label(),
+            'tasks' => $this->tasks,
+        ];
     }
 }
