@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { Head, useForm, usePage } from "@inertiajs/vue3";
-import { computed } from "vue";
-import Heading from "@/components/Heading.vue";
-import InputError from "@/components/InputError.vue";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { formatDate } from "@/lib/format";
-import type { InternshipSummary, LocationOption } from "@/types";
+import { Head, useForm, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import Heading from '@/components/Heading.vue';
+import InputError from '@/components/InputError.vue';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { formatDate } from '@/lib/format';
+import type { InternshipSummary, LocationOption } from '@/types';
 
 defineOptions({
     layout: {
         breadcrumbs: [
-            { title: "Mon journal", href: "/etudiant/journal" },
-            { title: "Encoder une journée", href: "/etudiant/journal/encoder" },
+            { title: 'Mon journal', href: '/etudiant/journal' },
+            { title: 'Encoder une journée', href: '/etudiant/journal/encoder' },
         ],
     },
 });
@@ -31,10 +31,10 @@ const page = usePage();
 const agreementError = computed(() => page.props.errors.agreement);
 
 const form = useForm({
-    worked_on: "",
-    hours: "7.5",
-    location: "on_site",
-    tasks: "",
+    worked_on: '',
+    hours: '7.5',
+    location: 'on_site',
+    tasks: '',
 });
 
 function submit(): void {

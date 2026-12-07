@@ -1,4 +1,4 @@
-import type { Role } from "./internship";
+import type { Role } from './internship';
 
 export type User = {
     id: number;

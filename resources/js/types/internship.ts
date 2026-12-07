@@ -1,4 +1,4 @@
-export type Role = "supervisor" | "intern";
+export type Role = 'supervisor' | 'intern';
 
 export type InternshipSummary = {
     id: number;

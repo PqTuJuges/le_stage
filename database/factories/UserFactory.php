@@ -38,7 +38,6 @@ class UserFactory extends Factory
         ];
     }
 
-
     public function supervisor(): static
     {
         return $this->state(fn (array $attributes) => ['role' => Role::Supervisor]);

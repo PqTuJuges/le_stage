@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Head, Link } from "@inertiajs/vue3";
-import Heading from "@/components/Heading.vue";
-import { Button } from "@/components/ui/button";
-import { formatDate, formatHours } from "@/lib/format";
-import type { InternshipSummary, JournalEntryRow } from "@/types";
+import { Head, Link } from '@inertiajs/vue3';
+import Heading from '@/components/Heading.vue';
+import { Button } from '@/components/ui/button';
+import { formatDate, formatHours } from '@/lib/format';
+import type { InternshipSummary, JournalEntryRow } from '@/types';
 
 defineOptions({
     layout: {
-        breadcrumbs: [{ title: "Mon journal", href: "/etudiant/journal" }],
+        breadcrumbs: [{ title: 'Mon journal', href: '/etudiant/journal' }],
     },
 });
 

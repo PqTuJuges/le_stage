@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { Link, usePage } from "@inertiajs/vue3";
+import { Link, usePage } from '@inertiajs/vue3';
 import {
     BookOpen,
     BookText,
     FolderGit2,
     LayoutGrid,
     PenLine,
-} from "@lucide/vue";
-import { computed } from "vue";
-import AppLogo from "@/components/AppLogo.vue";
-import NavFooter from "@/components/NavFooter.vue";
-import NavMain from "@/components/NavMain.vue";
-import NavUser from "@/components/NavUser.vue";
+} from '@lucide/vue';
+import { computed } from 'vue';
+import AppLogo from '@/components/AppLogo.vue';
+import NavFooter from '@/components/NavFooter.vue';
+import NavMain from '@/components/NavMain.vue';
+import NavUser from '@/components/NavUser.vue';
 import {
     Sidebar,
     SidebarContent,
@@ -20,31 +20,31 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from "@/components/ui/sidebar";
-import { dashboard } from "@/routes";
-import type { NavItem } from "@/types";
+} from '@/components/ui/sidebar';
+import { dashboard } from '@/routes';
+import type { NavItem } from '@/types';
 
 const page = usePage();
 
 const mainNavItems = computed<NavItem[]>(() => {
     const items: NavItem[] = [
         {
-            title: "Tableau de bord",
+            title: 'Tableau de bord',
             href: dashboard(),
             icon: LayoutGrid,
         },
     ];
 
-    if (page.props.auth.role === "intern") {
+    if (page.props.auth.role === 'intern') {
         items.push(
             {
-                title: "Mon journal",
-                href: "/etudiant/journal",
+                title: 'Mon journal',
+                href: '/etudiant/journal',
                 icon: BookText,
             },
             {
-                title: "Encoder une journée",
-                href: "/etudiant/journal/encoder",
+                title: 'Encoder une journée',
+                href: '/etudiant/journal/encoder',
                 icon: PenLine,
             },
         );
@@ -55,13 +55,13 @@ const mainNavItems = computed<NavItem[]>(() => {
 
 const footerNavItems: NavItem[] = [
     {
-        title: "Repository",
-        href: "https://github.com/laravel/vue-starter-kit",
+        title: 'Repository',
+        href: 'https://github.com/laravel/vue-starter-kit',
         icon: FolderGit2,
     },
     {
-        title: "Documentation",
-        href: "https://laravel.com/docs/starter-kits#vue",
+        title: 'Documentation',
+        href: 'https://laravel.com/docs/starter-kits#vue',
         icon: BookOpen,
     },
 ];
