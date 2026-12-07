@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Controllers\Supervisor;
+
+use App\Concerns\PasswordValidationRules;
+use App\Concerns\ProfileValidationRules;
+use App\Enums\Role;
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+
+/** Création des comptes étudiants par les superviseurs (route protégée par role:supervisor). */
+class InternController extends Controller
+{
+    use PasswordValidationRules, ProfileValidationRules;
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            ...$this->profileRules(),
+            'password' => $this->passwordRules(),
+        ]);
+
+        $intern = new User([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'role' => Role::Intern,
+        ]);
+        // Le compte est créé par un superviseur : l'adresse est considérée comme vérifiée.
+        $intern->email_verified_at = now();
+        $intern->save();
+
+        return to_route('dashboard')->with('success', 'Compte étudiant créé.');
+    }
+}
