@@ -24,8 +24,8 @@ class Internship extends Model
     protected function casts(): array
     {
         return [
-            'starts_on' => 'date',
-            'ends_on' => 'date',
+            'starts_on' => 'date:Y-m-d',
+            'ends_on' => 'date:Y-m-d',
             'already_employed' => 'boolean',
             'agreement_status' => AgreementStatus::class,
             'agreement_signed_at' => 'date',
