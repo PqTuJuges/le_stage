@@ -20,6 +20,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Droits des étudiants : encodage des heures de stage.
     Route::middleware('role:intern')->prefix('etudiant')->name('intern.')->group(function () {
+        Route::get('journal', [JournalEntryController::class, 'index'])->name('journal.index');
+        Route::get('journal/encoder', [JournalEntryController::class, 'create'])->name('entries.create');
         Route::post('stages/{internship}/journees', [JournalEntryController::class, 'store'])->name('entries.store');
         Route::patch('journees/{entry}', [JournalEntryController::class, 'update'])->name('entries.update');
         Route::delete('journees/{entry}', [JournalEntryController::class, 'destroy'])->name('entries.destroy');
@@ -28,8 +30,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 Route::inertia('mentions-legales', 'public/Legal')->name('legal');
 Route::inertia('a-propos', 'public/About')->name('about');
-
-
 
 /*Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     // Admin routes (/stages, /stages/creer, stages/{id}, /stagiaires/creer, tableau-de-bord, )
@@ -40,4 +40,4 @@ Route::middleware('guest')->group(function () {
 });
 */
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';
