@@ -8,7 +8,7 @@ use App\Models\User;
 
 beforeEach(function () {
     $this->etudiant = User::factory()->intern()->create();
-    $this->stage = Internship::factory()->for($this->etudiant, 'intern')->create();
+    $this->stage = Internship::factory()->for($this->etudiant, 'intern')->signed()->create();
     $this->jour = now()->startOfMonth()->addDays(2)->toDateString();
 });
 
@@ -22,7 +22,7 @@ test('un étudiant peut encoder ses heures sur son propre stage', function () {
             'location' => 'remote',
             'tasks' => 'Développement',
         ])
-        ->assertRedirect(route('dashboard'));
+        ->assertRedirect(route('intern.journal.index'));
 
     expect($this->stage->entries()->count())->toBe(1);
 });
@@ -33,12 +33,12 @@ test('un étudiant peut modifier et supprimer ses propres journées', function (
     $this->actingAs($this->etudiant)
         ->patch(route('intern.entries.update', $entry), [
             'hours' => 6, 'location' => 'on_site', 'tasks' => 'Mis à jour',
-        ])->assertRedirect(route('dashboard'));
+        ])->assertRedirect(route('intern.journal.index'));
     expect($entry->fresh()->hours)->toBe('6.00');
 
     $this->actingAs($this->etudiant)
         ->delete(route('intern.entries.destroy', $entry))
-        ->assertRedirect(route('dashboard'));
+        ->assertRedirect(route('intern.journal.index'));
     expect(JournalEntry::count())->toBe(0);
 });
 
@@ -88,7 +88,7 @@ test('un étudiant ne peut pas signer la convention de son propre stage', functi
 });
 
 test('un étudiant ne peut pas encoder d\'heures sur le stage d\'un autre étudiant', function () {
-    $autreStage = Internship::factory()->create();
+    $autreStage = Internship::factory()->signed()->create();
 
     $this->actingAs($this->etudiant)
         ->post(route('intern.entries.store', $autreStage), [
