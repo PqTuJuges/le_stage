@@ -15,7 +15,6 @@ use Inertia\Response;
 
 class InternshipController extends Controller
 {
-
     /** Liste de tous les stages (superviseurs), avec recherche. */
     public function index(Request $request): Response
     {
@@ -26,10 +25,10 @@ class InternshipController extends Controller
         return Inertia::render('supervisor/Internships', [
             'internships' => Internship::query()
                 ->with('intern')
-                ->when($search, fn($query) => $query->where(
-                    fn($q) => $q
+                ->when($search, fn ($query) => $query->where(
+                    fn ($q) => $q
                         ->where('company_name', 'like', "%{$search}%")
-                        ->orWhereHas('intern', fn($i) => $i->where('name', 'like', "%{$search}%"))
+                        ->orWhereHas('intern', fn ($i) => $i->where('name', 'like', "%{$search}%"))
                 ))
                 ->orderBy('starts_on')
                 ->get(),
