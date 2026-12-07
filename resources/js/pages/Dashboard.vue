@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Head } from "@inertiajs/vue3";
-import InternDashboard from "@/components/dashboard/InternDashboard.vue";
-import SupervisorDashboard from "@/components/dashboard/SupervisorDashboard.vue";
-import { dashboard } from "@/routes";
+import { Head } from '@inertiajs/vue3';
+import InternDashboard from '@/components/dashboard/InternDashboard.vue';
+import SupervisorDashboard from '@/components/dashboard/SupervisorDashboard.vue';
+import { dashboard } from '@/routes';
 import type {
     InternshipRow,
     InternshipSummary,
@@ -10,11 +10,11 @@ import type {
     JournalEntryRow,
     Role,
     SupervisorStats,
-} from "@/types";
+} from '@/types';
 
 defineOptions({
     layout: {
-        breadcrumbs: [{ title: "Tableau de bord", href: dashboard() }],
+        breadcrumbs: [{ title: 'Tableau de bord', href: dashboard() }],
     },
 });
 
