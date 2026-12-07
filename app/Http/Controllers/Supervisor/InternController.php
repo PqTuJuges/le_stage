@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 /** Création des comptes étudiants par les superviseurs (route protégée par role:supervisor). */
 class InternController extends Controller
@@ -32,6 +33,8 @@ class InternController extends Controller
         $intern->email_verified_at = now();
         $intern->save();
 
-        return to_route('dashboard')->with('success', 'Compte étudiant créé.');
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Compte étudiant créé.']);
+
+        return to_route('dashboard');
     }
 }
