@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, router } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { formatDate } from '@/lib/format';
 
 defineOptions({
     layout: {
@@ -16,19 +20,30 @@ type Internship = {
     intern: { id: number; name: string; email: string };
 };
 
-defineProps<{
+const props = defineProps<{
     internships: Internship[];
+    filters: { search: string };
 }>();
+
+const search = ref(props.filters.search);
+
+const chercher = () =>
+    router.get('/superviseur/stages', { search: search.value }, { preserveState: true, replace: true });
 
 const statut = (s: string) =>
     s === 'signed' ? 'Signée' : 'En attente de signature';
 </script>
 
 <template>
+
     <Head title="Liste des stages" />
 
     <div class="flex flex-1 flex-col gap-6 p-4">
         <h1 class="text-xl font-semibold">Stages</h1>
+        <form class="flex gap-2" @submit.prevent="chercher">
+            <Input v-model="search" placeholder="Rechercher un étudiant, une entreprise…" class="max-w-sm" />
+            <Button type="submit">Rechercher</Button>
+        </form>
 
         <p v-if="!internships.length" class="text-muted-foreground">
             Aucun stage pour le moment.
@@ -53,8 +68,8 @@ const statut = (s: string) =>
                         }}</span>
                     </td>
                     <td>{{ s.company_name }}</td>
-                    <td>{{ s.starts_on }}</td>
-                    <td>{{ s.ends_on }}</td>
+                    <td>{{ formatDate(s.starts_on) }}</td>
+                    <td>{{ formatDate(s.ends_on) }}</td>
                     <td>{{ statut(s.agreement_status) }}</td>
                 </tr>
             </tbody>

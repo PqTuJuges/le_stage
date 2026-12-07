@@ -19,3 +19,17 @@ test('un étudiant ne peut pas voir la liste des stages', function () {
         ->get(route('supervisor.internships.index'))
         ->assertForbidden();
 });
+test('la recherche filtre par entreprise ou par nom d\'étudiant', function () {
+    $superviseur = User::factory()->supervisor()->create();
+    $camille = User::factory()->intern()->create(['name' => 'Camille Rasquin']);
+    Internship::factory()->for($camille, 'intern')->create(['company_name' => 'Pixelune SRL']);
+    Internship::factory()->create(['company_name' => 'Datavague SA']);
+
+    $this->actingAs($superviseur)
+        ->get(route('supervisor.internships.index', ['search' => 'pixel']))
+        ->assertInertia(fn ($page) => $page->has('internships', 1));
+
+    $this->actingAs($superviseur)
+        ->get(route('supervisor.internships.index', ['search' => 'rasquin']))
+        ->assertInertia(fn ($page) => $page->has('internships', 1));
+});
