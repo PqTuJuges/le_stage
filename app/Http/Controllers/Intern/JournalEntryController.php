@@ -20,17 +20,20 @@ class JournalEntryController extends Controller
     /** « Mon journal » : les journées de l'étudiant, la plus récente en premier. */
     public function index(Request $request): Response
     {
-        $internship = $request->user()->internship;
+        /** @var \App\Models\User $user */
+        $user = $request->user();
+
+        $internship = $user->internship;
 
         return Inertia::render('journal/Index', [
             'internship' => $internship?->toSummary(),
             'entries' => $internship
                 ? $internship->entries()
-                    ->orderByDesc('worked_on')
-                    ->get()
-                    ->map(fn (JournalEntry $entry) => $entry->toRow())
-                    ->values()
-                    ->all()
+                ->orderByDesc('worked_on')
+                ->get()
+                ->map(fn(JournalEntry $entry) => $entry->toRow())
+                ->values()
+                ->all()
                 : [],
             'totalHours' => $internship ? (float) $internship->entries()->sum('hours') : 0.0,
             'createUrl' => route('intern.entries.create', absolute: false),
@@ -40,7 +43,10 @@ class JournalEntryController extends Controller
     /** « Encoder une journée » : formulaire. */
     public function create(Request $request): Response|RedirectResponse
     {
-        $internship = $request->user()->internship;
+        /** @var \App\Models\User $user */
+        $user = $request->user();
+
+        $internship = $user->internship;
 
         if (! $internship) {
             return to_route('intern.journal.index');
@@ -51,7 +57,7 @@ class JournalEntryController extends Controller
             'storeUrl' => route('intern.entries.store', $internship, false),
             'journalUrl' => route('intern.journal.index', absolute: false),
             'locations' => collect(Location::cases())
-                ->map(fn (Location $location) => ['value' => $location->value, 'label' => $location->label()])
+                ->map(fn(Location $location) => ['value' => $location->value, 'label' => $location->label()])
                 ->all(),
         ]);
     }
