@@ -80,11 +80,16 @@ test('un étudiant ne peut pas créer de stage', function () {
 });
 
 test('un étudiant ne peut pas signer la convention de son propre stage', function () {
+    $this->stage->update([
+        'agreement_status' => AgreementStatus::Pending,
+    ]);
+
     $this->actingAs($this->etudiant)
         ->patch(route('supervisor.internships.sign', $this->stage))
         ->assertForbidden();
 
-    expect($this->stage->fresh()->agreement_status)->toBe(AgreementStatus::Pending);
+    expect($this->stage->fresh()->agreement_status)
+        ->toBe(AgreementStatus::Pending);
 });
 
 test('un étudiant ne peut pas encoder d\'heures sur le stage d\'un autre étudiant', function () {
