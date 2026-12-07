@@ -14,6 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Droits des superviseurs : comptes étudiants, stages, signature de la convention.
     Route::middleware('role:supervisor')->prefix('superviseur')->name('supervisor.')->group(function () {
         Route::post('etudiants', [InternController::class, 'store'])->name('interns.store');
+        Route::get('stages', [InternshipController::class, 'index'])->name('internships.index');
         Route::post('stages', [InternshipController::class, 'store'])->name('internships.store');
         Route::patch('stages/{internship}/signer', [InternshipController::class, 'sign'])->name('internships.sign');
     });

@@ -11,9 +11,23 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class InternshipController extends Controller
 {
+    /** Liste de tous les stages (superviseurs). */
+    public function index(): Response
+    {
+        Gate::authorize('viewAny', Internship::class);
+
+        return Inertia::render('supervisor/Internships', [
+            'internships' => Internship::query()
+                ->with('intern')
+                ->orderBy('starts_on')
+                ->get(),
+        ]);
+    }
+
     public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', Internship::class);
