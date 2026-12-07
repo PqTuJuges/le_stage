@@ -48,7 +48,9 @@ const statut = (s: string) =>
                 <tr v-for="s in internships" :key="s.id" class="border-b">
                     <td class="py-2">
                         {{ s.intern.name }}<br />
-                        <span class="text-muted-foreground">{{ s.intern.email }}</span>
+                        <span class="text-muted-foreground">{{
+                            s.intern.email
+                        }}</span>
                     </td>
                     <td>{{ s.company_name }}</td>
                     <td>{{ s.starts_on }}</td>

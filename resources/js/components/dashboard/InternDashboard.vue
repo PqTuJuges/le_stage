@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { Link } from "@inertiajs/vue3";
-import StatCard from "@/components/dashboard/StatCard.vue";
-import Heading from "@/components/Heading.vue";
-import { Button } from "@/components/ui/button";
-import { formatDate, formatHours } from "@/lib/format";
-import type { InternshipSummary, InternStats, JournalEntryRow } from "@/types";
+import { Link } from '@inertiajs/vue3';
+import StatCard from '@/components/dashboard/StatCard.vue';
+import Heading from '@/components/Heading.vue';
+import { Button } from '@/components/ui/button';
+import { formatDate, formatHours } from '@/lib/format';
+import type { InternshipSummary, InternStats, JournalEntryRow } from '@/types';
 
 defineProps<{
     internship: InternshipSummary | null;
