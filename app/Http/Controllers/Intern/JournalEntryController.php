@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Journal\StoreJournalEntryRequest;
 use App\Models\Internship;
 use App\Models\JournalEntry;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -20,7 +21,10 @@ class JournalEntryController extends Controller
     /** « Mon journal » : les journées de l'étudiant, la plus récente en premier. */
     public function index(Request $request): Response
     {
-        $internship = $request->user()->internship;
+        /** @var User $user */
+        $user = $request->user();
+
+        $internship = $user->internship;
 
         return Inertia::render('journal/Index', [
             'internship' => $internship?->toSummary(),
@@ -40,7 +44,10 @@ class JournalEntryController extends Controller
     /** « Encoder une journée » : formulaire. */
     public function create(Request $request): Response|RedirectResponse
     {
-        $internship = $request->user()->internship;
+        /** @var User $user */
+        $user = $request->user();
+
+        $internship = $user->internship;
 
         if (! $internship) {
             return to_route('intern.journal.index');

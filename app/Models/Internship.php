@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\AgreementStatus;
+use Carbon\Carbon;
 use Database\Factories\InternshipFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,11 +11,28 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property Carbon $starts_on
+ * @property Carbon $ends_on
+ * @property bool $already_employed
+ * @property AgreementStatus $agreement_status
+ * @property Carbon|null $agreement_signed_at
+ */
 #[Fillable([
-    'user_id', 'company_name', 'company_number',
-    'mentor_name', 'mentor_email', 'mentor_phone',
-    'starts_on', 'ends_on', 'already_employed',
-    'agreement_status', 'agreement_signed_at', 'agreement_file',
+    'user_id',
+    'company_name',
+    'company_number',
+    'mentor_name',
+    'mentor_email',
+    'mentor_phone',
+    'starts_on',
+    'ends_on',
+    'already_employed',
+    'agreement_status',
+    'agreement_signed_at',
+    'agreement_file',
 ])]
 class Internship extends Model
 {

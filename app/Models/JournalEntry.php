@@ -8,7 +8,13 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property Carbon $worked_on
+ * @property Location $location
+ * @property string $hours
+ */
 #[Fillable(['internship_id', 'worked_on', 'hours', 'location', 'tasks'])]
 class JournalEntry extends Model
 {
