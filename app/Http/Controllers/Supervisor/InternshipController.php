@@ -38,7 +38,8 @@ class InternshipController extends Controller
                 ))
                 ->when($status, fn ($query) => $query->where('agreement_status', $status))
                 ->orderBy($sort, $direction)
-                ->get(),
+                ->paginate(10)
+                ->withQueryString(),
             'filters' => ['search' => $search, 'status' => $status->value ?? '', 'sort' => $sort, 'direction' => $direction],
         ]);
     }
