@@ -59,7 +59,7 @@ class DatabaseSeeder extends Seeder
         foreach ($stages as [$nom, $entreprise, $bce, $maitre, $debut, $fin, $convention]) {
             $stagiaire = User::factory()->intern()->create([
                 'name' => $nom,
-                'email' => Str::slug($nom, '.') . '@etu.example',
+                'email' => Str::slug($nom, '.').'@etu.example',
             ]);
             $stage = Internship::factory()->for($stagiaire, 'intern');
             if ($convention === 'oui') {
