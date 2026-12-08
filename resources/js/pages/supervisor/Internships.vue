@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';import { ref } from 'vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { formatDate } from '@/lib/format';
-
 
 defineOptions({
     layout: {
@@ -21,7 +21,7 @@ type Internship = {
 };
 
 const props = defineProps<{
-        internships: {
+    internships: {
         data: Internship[];
         current_page: number;
         last_page: number;
