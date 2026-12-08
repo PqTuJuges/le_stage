@@ -17,7 +17,7 @@ Prérequis : PHP 8.4, Composer, Node 22.
 
 ```bash
 composer setup          # dépendances, .env, clé, base SQLite, migrations, build front
-php artisan db:seed     # comptes de démonstration
+php artisan migrate:fresh --seed   # base vide + comptes de démonstration
 composer dev            # serveur de développement
 ```
 
@@ -27,6 +27,8 @@ Comptes de démonstration (mot de passe : `password`) :
 | ----------- | ------------------------- |
 | Superviseur | `superviseur@example.com` |
 | Étudiant    | `etudiant@example.com`    |
+
+Le seeder crée aussi les 24 stagiaires du tableur du client, avec l'e-mail `prénom.nom@etu.example` et le mot de passe `password`. Par exemple, `camille.rasquin@etu.example` (convention signée) ou `chloe.dethier@etu.example` (convention non revenue : l'encodage est refusé par R1).
 
 ## Rôles et droits
 
@@ -39,6 +41,7 @@ Comptes de démonstration (mot de passe : `password`) :
 | Voir le tableau de bord global                 |     oui     |            non            |
 | Voir « Mon journal » / « Encoder une journée » |     non     |            oui            |
 | Encoder, modifier, supprimer des heures        |     non     | oui, sur son propre stage |
+| Voir la liste des stages                       |     oui     |            non            |
 
 Toute action interdite renvoie une erreur **403** ; un visiteur non connecté est redirigé vers la page de connexion.
 
@@ -52,6 +55,15 @@ Où c'est implémenté :
 
 - **Mon journal** (`/etudiant/journal`) : liste des journées, la plus récente en premier, et total d'heures.
 - **Encoder une journée** (`/etudiant/journal/encoder`) : date, nombre d'heures, lieu (sur place / à distance) et tâches effectuées.
+
+## Liste des stages
+
+`/superviseur/stages` (superviseur, lien « Stages » dans le menu), implémentée dans `InternshipController@index` :
+
+- **recherche** par nom d'entreprise ou nom d'étudiant ;
+- **filtre** convention signée / en attente ;
+- **tri** par entreprise, début, fin ou convention (clic sur l'en-tête, ▲ / ▼), avec une liste blanche des colonnes autorisées ;
+- **pagination** de 10, qui garde la recherche, le filtre et le tri d'une page à l'autre.
 
 ## Règles métier de l'encodage
 
@@ -89,6 +101,8 @@ Tests, dans `tests/Feature/` :
 - `Roles/` : droits des superviseurs et des étudiants, avec **un test par action interdite**, plus l'accès des visiteurs.
 - `Journal/` : règles R1, R2, R3, validation des champs, pages « Mon journal » et « Encoder une journée ».
 - `Dashboard/` : requêtes agrégées du tableau de bord.
+- `InternshipListTest.php` : liste des stages (accès, recherche, filtre, tri, pagination).
+- `SeederTest.php` : données de démonstration (25 stagiaires, cas de Chloé et Quentin, R4, 3 pages).
 - `Auth/` : connexion en français, authentification de base.
 
 ## Intégration continue
@@ -103,5 +117,5 @@ Sur `main`, aucune correction automatique n'est faite : lancez `composer lint` e
 
 ## Limites connues
 
-- Il n'y a pas encore de formulaires dans l'interface pour que le superviseur crée un étudiant ou un stage : ces actions existent côté serveur (`/superviseur/etudiants`, `/superviseur/stages`) et sont testées.
+- Il n'y a pas encore de formulaires dans l'interface pour que le superviseur crée un étudiant ou un stage : ces actions existent côté serveur (`/superviseur/etudiants`, `POST /superviseur/stages`) et sont testées.
 - La modification et la suppression d'une journée existent côté serveur (testées) mais pas encore dans l'interface.
