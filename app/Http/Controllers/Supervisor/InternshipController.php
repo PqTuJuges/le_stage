@@ -6,6 +6,7 @@ use App\Enums\AgreementStatus;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Internship;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -60,7 +61,13 @@ class InternshipController extends Controller
             'mentor_email' => ['required', 'email', 'max:255'],
             'mentor_phone' => ['required', 'string', 'max:50'],
             'starts_on' => ['required', 'date'],
-            'ends_on' => ['required', 'date', 'after_or_equal:starts_on'],
+            'ends_on' => ['bail', 'required', 'date', 'after_or_equal:starts_on', function (string $attribute, mixed $value, \Closure $fail): void {
+                // R4 : un stage se termine avant le 1er mai (mai à août interdits).
+                $mois = Carbon::parse((string) $value)->month;
+                if ($mois >= 5 && $mois <= 8) {
+                    $fail('Le stage doit se terminer avant le 1er mai.');
+                }
+            }],
             'already_employed' => ['boolean'],
         ]);
 
