@@ -3,6 +3,7 @@ import { Link, usePage } from '@inertiajs/vue3';
 import {
     BookOpen,
     BookText,
+    Briefcase,
     FolderGit2,
     LayoutGrid,
     PenLine,
@@ -48,6 +49,13 @@ const mainNavItems = computed<NavItem[]>(() => {
                 icon: PenLine,
             },
         );
+    }
+    if (page.props.auth.role === 'supervisor') {
+        items.push({
+            title: 'Stages',
+            href: '/superviseur/stages',
+            icon: Briefcase,
+        });
     }
 
     return items;
