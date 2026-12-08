@@ -43,3 +43,12 @@ test('le filtre convention ne montre que les stages en attente', function () {
         ->get(route('supervisor.internships.index', ['status' => AgreementStatus::Pending->value]))
         ->assertInertia(fn ($page) => $page->has('internships', 1));
 });
+test('le tri par entreprise décroissant met Zeta en premier', function () {
+    $superviseur = User::factory()->supervisor()->create();
+    Internship::factory()->create(['company_name' => 'Alpha SRL']);
+    Internship::factory()->create(['company_name' => 'Zeta SA']);
+
+    $this->actingAs($superviseur)
+        ->get(route('supervisor.internships.index', ['sort' => 'company_name', 'direction' => 'desc']))
+        ->assertInertia(fn ($page) => $page->where('internships.0.company_name', 'Zeta SA'));
+});

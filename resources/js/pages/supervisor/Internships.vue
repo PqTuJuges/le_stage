@@ -22,16 +22,38 @@ type Internship = {
 
 const props = defineProps<{
     internships: Internship[];
-    filters: { search: string; status: string };
+    filters: {
+        search: string;
+        status: string;
+        sort: string;
+        direction: string;
+    };
 }>();
 
 const search = ref(props.filters.search);
 const status = ref(props.filters.status);
+const sort = ref(props.filters.sort);
+const direction = ref(props.filters.direction);
+
+const trier = (colonne: string) => {
+    direction.value =
+        sort.value === colonne && direction.value === 'asc' ? 'desc' : 'asc';
+    sort.value = colonne;
+    chercher();
+};
+
+const fleche = (colonne: string) =>
+    sort.value === colonne ? (direction.value === 'asc' ? ' ▲' : ' ▼') : '';
 
 const chercher = () =>
     router.get(
         '/superviseur/stages',
-        { search: search.value, status: status.value },
+        {
+            search: search.value,
+            status: status.value,
+            sort: sort.value,
+            direction: direction.value,
+        },
         { preserveState: true, replace: true },
     );
 
@@ -70,10 +92,22 @@ const statut = (s: string) =>
             <thead>
                 <tr class="border-b">
                     <th class="py-2">Étudiant</th>
-                    <th>Entreprise</th>
-                    <th>Début</th>
-                    <th>Fin</th>
-                    <th>Convention</th>
+                    <th class="py-2">Étudiant</th>
+                    <th class="cursor-pointer" @click="trier('company_name')">
+                        Entreprise{{ fleche('company_name') }}
+                    </th>
+                    <th class="cursor-pointer" @click="trier('starts_on')">
+                        Début{{ fleche('starts_on') }}
+                    </th>
+                    <th class="cursor-pointer" @click="trier('ends_on')">
+                        Fin{{ fleche('ends_on') }}
+                    </th>
+                    <th
+                        class="cursor-pointer"
+                        @click="trier('agreement_status')"
+                    >
+                        Convention{{ fleche('agreement_status') }}
+                    </th>
                 </tr>
             </thead>
             <tbody>
