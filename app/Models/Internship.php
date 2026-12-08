@@ -70,6 +70,12 @@ class Internship extends Model
         return $this->hasMany(JournalEntry::class);
     }
 
+    /** R1 : on encode si la convention est signée, ou si l'étudiant travaille déjà dans l'entreprise. */
+    public function canLogHours(): bool
+    {
+        return $this->agreement_status === AgreementStatus::Signed || $this->already_employed;
+    }
+
     /**
      * Résumé envoyé au front.
      *
@@ -83,6 +89,7 @@ class Internship extends Model
             'startsOn' => $this->starts_on->toDateString(),
             'endsOn' => $this->ends_on->toDateString(),
             'agreementSigned' => $this->agreement_status === AgreementStatus::Signed,
+            'canLogHours' => $this->canLogHours(),
         ];
     }
 }

@@ -58,6 +58,18 @@ test('R1 : une fois la convention signée, la journée est encodée', function (
     expect($this->stage->entries()->count())->toBe(1);
 });
 
+test('R1 : un étudiant déjà employé encode sans convention signée (cas de Quentin)', function () {
+    $quentin = User::factory()->intern()->create();
+    $stage = Internship::factory()
+        ->for($quentin, 'intern')
+        ->create(['starts_on' => '2026-03-02', 'ends_on' => '2026-03-27', 'already_employed' => true]);
+
+    $this->actingAs($quentin)
+        ->post(route('intern.entries.store', $stage), journeeValide())
+        ->assertSessionHasNoErrors();
+
+    expect($stage->entries()->count())->toBe(1);
+});
 /* ---------- R2 : journée dans la période du stage ---------- */
 
 test('R2 : une journée dans la période est acceptée, bornes incluses', function (string $date) {

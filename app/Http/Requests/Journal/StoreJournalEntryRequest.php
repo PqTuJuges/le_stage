@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Journal;
 
-use App\Enums\AgreementStatus;
 use App\Enums\Location;
 use App\Models\Internship;
 use App\Models\JournalEntry;
@@ -60,9 +59,9 @@ class StoreJournalEntryRequest extends FormRequest
     public function after(): array
     {
         return [
-            // R1 : la convention doit être signée
+            // R1 : la convention doit être signée, sauf si l'étudiant travaille déjà dans l'entreprise
             function (Validator $validator): void {
-                if ($this->internship()->agreement_status !== AgreementStatus::Signed) {
+                if (! $this->internship()->canLogHours()) {
                     $validator->errors()->add(
                         'agreement',
                         'La convention de stage doit être signée par un superviseur avant d\'encoder des heures.'
