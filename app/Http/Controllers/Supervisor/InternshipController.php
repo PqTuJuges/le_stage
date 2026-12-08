@@ -34,7 +34,7 @@ class InternshipController extends Controller
                 ->when($status, fn ($query) => $query->where('agreement_status', $status))
                 ->orderBy('starts_on')
                 ->get(),
-            'filters' => ['search' => $search, 'status' => $status?->value ?? ''],
+            'filters' => ['search' => $search, 'status' => $status->value ?? ''],
         ]);
     }
 
