@@ -75,6 +75,7 @@ class Internship extends Model
     {
         return $this->agreement_status === AgreementStatus::Signed || $this->already_employed;
     }
+
     /**
      * Résumé envoyé au front.
      *

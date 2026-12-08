@@ -58,7 +58,6 @@ test('R1 : une fois la convention signée, la journée est encodée', function (
     expect($this->stage->entries()->count())->toBe(1);
 });
 
-
 test('R1 : un étudiant déjà employé encode sans convention signée (cas de Quentin)', function () {
     $quentin = User::factory()->intern()->create();
     $stage = Internship::factory()
