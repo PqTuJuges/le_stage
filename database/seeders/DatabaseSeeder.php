@@ -28,6 +28,12 @@ class DatabaseSeeder extends Seeder
         Internship::factory()->for($etudiant, 'intern')->create([
             'company_name' => 'Entreprise Exemple SRL',
         ]);
+
+        // Un étudiant sans stage, pour essayer l'écran « Nouveau stage ».
+        User::factory()->intern()->create([
+            'name' => 'Étudiant Sans Stage',
+            'email' => 'sans-stage@example.com',
+        ]);
         // Les stagiaires du tableur du client (2026-2027).
         $stages = [
             ['Camille Rasquin', 'Pixelune SRL', '0749.467.786', 'Grégory Vanderlinden', '2027-03-01', '2027-04-08', 'oui'],

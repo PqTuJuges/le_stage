@@ -15,6 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware('role:supervisor')->prefix('superviseur')->name('supervisor.')->group(function () {
         Route::post('etudiants', [InternController::class, 'store'])->name('interns.store');
         Route::get('stages', [InternshipController::class, 'index'])->name('internships.index');
+        Route::get('stages/creer', [InternshipController::class, 'create'])->name('internships.create');
         Route::post('stages', [InternshipController::class, 'store'])->name('internships.store');
         Route::patch('stages/{internship}/signer', [InternshipController::class, 'sign'])->name('internships.sign');
     });
@@ -41,4 +42,4 @@ Route::middleware('guest')->group(function () {
 });
 */
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';

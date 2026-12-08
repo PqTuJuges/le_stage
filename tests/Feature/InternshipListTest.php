@@ -65,3 +65,17 @@ test('la liste est paginée par 10', function () {
         ->get(route('supervisor.internships.index', ['page' => 2]))
         ->assertInertia(fn ($page) => $page->has('internships.data', 5));
 });
+
+test('la page Nouveau stage ne propose que les étudiants sans stage', function () {
+    $superviseur = User::factory()->supervisor()->create();
+    $libre = User::factory()->intern()->create(['name' => 'Libre']);
+    Internship::factory()->create(); // un étudiant qui a déjà un stage
+
+    $this->actingAs($superviseur)
+        ->get(route('supervisor.internships.create'))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->component('supervisor/InternshipCreate')
+            ->has('interns', 1)
+            ->where('interns.0.name', 'Libre'));
+});
