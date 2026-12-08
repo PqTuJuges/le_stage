@@ -53,7 +53,7 @@ function submit(): void {
 
         <InputError
             :message="
-                internship.agreementSigned
+                internship.canLogHours
                     ? agreementError
                     : 'La convention de stage n\'est pas encore signée : vous ne pouvez pas encoder d\'heures.'
             "
@@ -121,7 +121,7 @@ function submit(): void {
 
             <Button
                 type="submit"
-                :disabled="form.processing || !internship.agreementSigned"
+                :disabled="form.processing || !internship.canLogHours"
             >
                 Enregistrer la journée
             </Button>

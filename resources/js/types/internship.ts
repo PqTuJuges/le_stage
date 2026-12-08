@@ -6,6 +6,7 @@ export type InternshipSummary = {
     startsOn: string;
     endsOn: string;
     agreementSigned: boolean;
+    canLogHours: boolean;
 };
 
 export type JournalEntryRow = {
