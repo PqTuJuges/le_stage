@@ -21,6 +21,7 @@ class InternshipController extends Controller
         Gate::authorize('viewAny', Internship::class);
 
         $search = $request->string('search')->trim()->toString();
+        $status = AgreementStatus::tryFrom($request->string('status')->toString());
 
         return Inertia::render('supervisor/Internships', [
             'internships' => Internship::query()
@@ -30,9 +31,10 @@ class InternshipController extends Controller
                         ->where('company_name', 'like', "%{$search}%")
                         ->orWhereHas('intern', fn ($i) => $i->where('name', 'like', "%{$search}%"))
                 ))
+                ->when($status, fn ($query) => $query->where('agreement_status', $status))
                 ->orderBy('starts_on')
                 ->get(),
-            'filters' => ['search' => $search],
+            'filters' => ['search' => $search, 'status' => $status?->value ?? ''],
         ]);
     }
 

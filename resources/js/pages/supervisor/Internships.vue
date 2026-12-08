@@ -22,15 +22,16 @@ type Internship = {
 
 const props = defineProps<{
     internships: Internship[];
-    filters: { search: string };
+    filters: { search: string; status: string };
 }>();
 
 const search = ref(props.filters.search);
+const status = ref(props.filters.status);
 
 const chercher = () =>
     router.get(
         '/superviseur/stages',
-        { search: search.value },
+        { search: search.value, status: status.value },
         { preserveState: true, replace: true },
     );
 
@@ -49,6 +50,15 @@ const statut = (s: string) =>
                 placeholder="Rechercher un étudiant, une entreprise…"
                 class="max-w-sm"
             />
+            <select
+                v-model="status"
+                class="rounded-md border bg-transparent px-3 text-sm"
+                @change="chercher"
+            >
+                <option value="">Convention : toutes</option>
+                <option value="signed">Signée</option>
+                <option value="pending">En attente</option>
+            </select>
             <Button type="submit">Rechercher</Button>
         </form>
 
