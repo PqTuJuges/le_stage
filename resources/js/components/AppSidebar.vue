@@ -57,7 +57,7 @@ const mainNavItems = computed<NavItem[]>(() => {
             icon: Briefcase,
         });
     }
-    
+
     return items;
 });
 
