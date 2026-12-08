@@ -27,15 +27,16 @@ class InternshipController extends Controller
             $sort = 'starts_on';
         }
         $direction = $request->string('direction')->toString() === 'desc' ? 'desc' : 'asc';
+
         return Inertia::render('supervisor/Internships', [
             'internships' => Internship::query()
                 ->with('intern')
-                ->when($search, fn($query) => $query->where(
-                    fn($q) => $q
+                ->when($search, fn ($query) => $query->where(
+                    fn ($q) => $q
                         ->where('company_name', 'like', "%{$search}%")
-                        ->orWhereHas('intern', fn($i) => $i->where('name', 'like', "%{$search}%"))
+                        ->orWhereHas('intern', fn ($i) => $i->where('name', 'like', "%{$search}%"))
                 ))
-                ->when($status, fn($query) => $query->where('agreement_status', $status))
+                ->when($status, fn ($query) => $query->where('agreement_status', $status))
                 ->orderBy($sort, $direction)
                 ->get(),
             'filters' => ['search' => $search, 'status' => $status->value ?? '', 'sort' => $sort, 'direction' => $direction],
