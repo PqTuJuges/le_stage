@@ -28,11 +28,11 @@ test('la recherche filtre par entreprise ou par nom d\'étudiant', function () {
 
     $this->actingAs($superviseur)
         ->get(route('supervisor.internships.index', ['search' => 'pixel']))
-        ->assertInertia(fn ($page) => $page->has('internships', 1));
+        ->assertInertia(fn ($page) => $page->has('internships.data', 1));
 
     $this->actingAs($superviseur)
         ->get(route('supervisor.internships.index', ['search' => 'rasquin']))
-        ->assertInertia(fn ($page) => $page->has('internships', 1));
+        ->assertInertia(fn ($page) => $page->has('internships.data', 1));
 });
 test('le filtre convention ne montre que les stages en attente', function () {
     $superviseur = User::factory()->supervisor()->create();
@@ -41,7 +41,7 @@ test('le filtre convention ne montre que les stages en attente', function () {
 
     $this->actingAs($superviseur)
         ->get(route('supervisor.internships.index', ['status' => AgreementStatus::Pending->value]))
-        ->assertInertia(fn ($page) => $page->has('internships', 1));
+        ->assertInertia(fn ($page) => $page->has('internships.data', 1));
 });
 test('le tri par entreprise décroissant met Zeta en premier', function () {
     $superviseur = User::factory()->supervisor()->create();
@@ -50,5 +50,18 @@ test('le tri par entreprise décroissant met Zeta en premier', function () {
 
     $this->actingAs($superviseur)
         ->get(route('supervisor.internships.index', ['sort' => 'company_name', 'direction' => 'desc']))
-        ->assertInertia(fn ($page) => $page->where('internships.0.company_name', 'Zeta SA'));
+        ->assertInertia(fn ($page) => $page->where('internships.data.0.company_name', 'Zeta SA'));
+});
+
+test('la liste est paginée par 10', function () {
+    $superviseur = User::factory()->supervisor()->create();
+    Internship::factory()->count(15)->create();
+
+    $this->actingAs($superviseur)
+        ->get(route('supervisor.internships.index'))
+        ->assertInertia(fn ($page) => $page->has('internships.data', 10)->where('internships.last_page', 2));
+
+    $this->actingAs($superviseur)
+        ->get(route('supervisor.internships.index', ['page' => 2]))
+        ->assertInertia(fn ($page) => $page->has('internships.data', 5));
 });

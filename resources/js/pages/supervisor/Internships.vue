@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Head, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { Head, Link, router } from '@inertiajs/vue3';import { ref } from 'vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { formatDate } from '@/lib/format';
+
 
 defineOptions({
     layout: {
@@ -21,7 +21,13 @@ type Internship = {
 };
 
 const props = defineProps<{
-    internships: Internship[];
+        internships: {
+        data: Internship[];
+        current_page: number;
+        last_page: number;
+        prev_page_url: string | null;
+        next_page_url: string | null;
+    };
     filters: {
         search: string;
         status: string;
@@ -84,14 +90,13 @@ const statut = (s: string) =>
             <Button type="submit">Rechercher</Button>
         </form>
 
-        <p v-if="!internships.length" class="text-muted-foreground">
+        <p v-if="!internships.data.length" class="text-muted-foreground">
             Aucun stage pour le moment.
         </p>
 
         <table v-else class="w-full text-left text-sm">
             <thead>
                 <tr class="border-b">
-                    <th class="py-2">Étudiant</th>
                     <th class="py-2">Étudiant</th>
                     <th class="cursor-pointer" @click="trier('company_name')">
                         Entreprise{{ fleche('company_name') }}
@@ -111,7 +116,7 @@ const statut = (s: string) =>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="s in internships" :key="s.id" class="border-b">
+                <tr v-for="s in internships.data" :key="s.id" class="border-b">
                     <td class="py-2">
                         {{ s.intern.name }}<br />
                         <span class="text-muted-foreground">{{
@@ -125,5 +130,27 @@ const statut = (s: string) =>
                 </tr>
             </tbody>
         </table>
+
+        <div
+            v-if="internships.last_page > 1"
+            class="flex items-center gap-4 text-sm"
+        >
+            <Link
+                v-if="internships.prev_page_url"
+                :href="internships.prev_page_url"
+                preserve-state
+                >‹ précédent</Link
+            >
+            <span
+                >Page {{ internships.current_page }} /
+                {{ internships.last_page }}</span
+            >
+            <Link
+                v-if="internships.next_page_url"
+                :href="internships.next_page_url"
+                preserve-state
+                >suivant ›</Link
+            >
+        </div>
     </div>
 </template>
