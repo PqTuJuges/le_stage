@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AgreementStatus;
 use App\Models\Internship;
 use App\Models\User;
 
@@ -31,5 +32,14 @@ test('la recherche filtre par entreprise ou par nom d\'étudiant', function () {
 
     $this->actingAs($superviseur)
         ->get(route('supervisor.internships.index', ['search' => 'rasquin']))
+        ->assertInertia(fn ($page) => $page->has('internships', 1));
+});
+test('le filtre convention ne montre que les stages en attente', function () {
+    $superviseur = User::factory()->supervisor()->create();
+    Internship::factory()->signed()->count(2)->create();
+    Internship::factory()->create(); // en attente
+
+    $this->actingAs($superviseur)
+        ->get(route('supervisor.internships.index', ['status' => AgreementStatus::Pending->value]))
         ->assertInertia(fn ($page) => $page->has('internships', 1));
 });
