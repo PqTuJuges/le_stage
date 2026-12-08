@@ -22,19 +22,23 @@ class InternshipController extends Controller
 
         $search = $request->string('search')->trim()->toString();
         $status = AgreementStatus::tryFrom($request->string('status')->toString());
-
+        $sort = $request->string('sort')->toString();
+        if (! in_array($sort, ['company_name', 'starts_on', 'ends_on', 'agreement_status'], true)) {
+            $sort = 'starts_on';
+        }
+        $direction = $request->string('direction')->toString() === 'desc' ? 'desc' : 'asc';
         return Inertia::render('supervisor/Internships', [
             'internships' => Internship::query()
                 ->with('intern')
-                ->when($search, fn ($query) => $query->where(
-                    fn ($q) => $q
+                ->when($search, fn($query) => $query->where(
+                    fn($q) => $q
                         ->where('company_name', 'like', "%{$search}%")
-                        ->orWhereHas('intern', fn ($i) => $i->where('name', 'like', "%{$search}%"))
+                        ->orWhereHas('intern', fn($i) => $i->where('name', 'like', "%{$search}%"))
                 ))
-                ->when($status, fn ($query) => $query->where('agreement_status', $status))
-                ->orderBy('starts_on')
+                ->when($status, fn($query) => $query->where('agreement_status', $status))
+                ->orderBy($sort, $direction)
                 ->get(),
-            'filters' => ['search' => $search, 'status' => $status->value ?? ''],
+            'filters' => ['search' => $search, 'status' => $status->value ?? '', 'sort' => $sort, 'direction' => $direction],
         ]);
     }
 
