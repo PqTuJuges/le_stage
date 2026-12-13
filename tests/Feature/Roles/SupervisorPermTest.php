@@ -19,7 +19,7 @@ test('un superviseur peut créer un compte étudiant', function () {
             'password' => 'password',
             'password_confirmation' => 'password',
         ])
-        ->assertRedirect(route('dashboard'));
+        ->assertRedirect(route('supervisor.internships.create'));
 
     $etudiant = User::firstWhere('email', 'nouveau@example.com');
     expect($etudiant->isIntern())->toBeTrue()
@@ -81,7 +81,9 @@ test('un superviseur ne peut pas modifier une journée encodée', function () {
 
     $this->actingAs($this->supervisor)
         ->patch(route('intern.entries.update', $entry), [
-            'hours' => 8, 'location' => 'remote', 'tasks' => 'Modifié',
+            'hours' => 8,
+            'location' => 'remote',
+            'tasks' => 'Modifié',
         ])
         ->assertForbidden();
 
