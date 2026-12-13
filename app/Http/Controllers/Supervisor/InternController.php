@@ -10,11 +10,18 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Inertia\Response;
 
 /** Création des comptes étudiants par les superviseurs (route protégée par role:supervisor). */
 class InternController extends Controller
 {
     use PasswordValidationRules, ProfileValidationRules;
+
+    /** Formulaire « Nouveau stagiaire ». */
+    public function create(): Response
+    {
+        return Inertia::render('supervisor/InternCreate');
+    }
 
     public function store(Request $request): RedirectResponse
     {
@@ -35,6 +42,7 @@ class InternController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Compte étudiant créé.']);
 
-        return to_route('dashboard');
+        // Étape suivante du scénario 1 : créer le stage de ce stagiaire.
+        return to_route('supervisor.internships.create');
     }
 }

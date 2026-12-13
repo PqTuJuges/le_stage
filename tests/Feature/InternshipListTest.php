@@ -79,3 +79,16 @@ test('la page Nouveau stage ne propose que les étudiants sans stage', function 
             ->has('interns', 1)
             ->where('interns.0.name', 'Libre'));
 });
+
+test('la page Nouveau stagiaire s\'affiche pour un superviseur', function () {
+    $this->actingAs(User::factory()->supervisor()->create())
+        ->get(route('supervisor.interns.create'))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page->component('supervisor/InternCreate'));
+});
+
+test('un étudiant ne peut pas ouvrir la page Nouveau stagiaire', function () {
+    $this->actingAs(User::factory()->intern()->create())
+        ->get(route('supervisor.interns.create'))
+        ->assertForbidden();
+});
