@@ -23,10 +23,11 @@ composer dev            # serveur de développement
 
 Comptes de démonstration (mot de passe : `password`) :
 
-| Rôle        | E-mail                    |
-| ----------- | ------------------------- |
-| Superviseur | `superviseur@example.com` |
-| Étudiant    | `etudiant@example.com`    |
+| Rôle                | E-mail                    |
+| ------------------- | ------------------------- |
+| Superviseur         | `superviseur@example.com` |
+| Étudiant            | `etudiant@example.com`    |
+| Étudiant sans stage | `sans-stage@example.com`  |
 
 Le seeder crée aussi les 24 stagiaires du tableur du client, avec l'e-mail `prénom.nom@etu.example` et le mot de passe `password`. Par exemple, `camille.rasquin@etu.example` (convention signée) ou `chloe.dethier@etu.example` (convention non revenue : l'encodage est refusé par R1).
 
@@ -65,15 +66,22 @@ Où c'est implémenté :
 - **tri** par entreprise, début, fin ou convention (clic sur l'en-tête, ▲ / ▼), avec une liste blanche des colonnes autorisées ;
 - **pagination** de 10, qui garde la recherche, le filtre et le tri d'une page à l'autre.
 
-## Règles métier de l'encodage
+## Créer un stagiaire et son stage
 
-Elles sont implémentées dans `app/Http/Requests/Journal/StoreJournalEntryRequest.php` et testées dans `tests/Feature/Journal/JournalRulesTest.php`.
+- **Nouveau stagiaire** (`/superviseur/etudiants/creer`, bouton « + Nouveau stagiaire » dans la liste) : nom, e-mail et mot de passe provisoire. Le compte est créé avec le rôle étudiant, puis on arrive directement sur « Nouveau stage ».
+- **Nouveau stage** (`/superviseur/stages/creer`, bouton « + Nouveau stage ») : ne propose que les étudiants qui n'ont pas encore de stage. Formulaire complet (entreprise, n° BCE, maître de stage, dates, « travaille déjà dans l'entreprise ») et **scan PDF de la convention** (5 Mo max). Le scan est rangé dans `storage/app/private/conventions/` sous un nom aléatoire, jamais dans `public/`.
+- Les erreurs s'affichent en français, sous le champ concerné.
 
-| Règle  | Énoncé                                                                    | Erreur renvoyée |
-| ------ | ------------------------------------------------------------------------- | --------------- |
-| **R1** | La convention de stage doit être signée avant d'encoder des heures.       | `agreement`     |
-| **R2** | La journée doit se situer dans la période du stage (début et fin inclus). | `worked_on`     |
-| **R3** | Une seule entrée par jour et par stage.                                   | `worked_on`     |
+## Règles métier
+
+R1 à R3 sont implémentées dans `app/Http/Requests/Journal/StoreJournalEntryRequest.php` (R1 via `Internship::canLogHours()`) et testées dans `tests/Feature/Journal/JournalRulesTest.php`. R4 est testée dans `tests/Feature/InternshipRulesTest.php`.
+
+| Règle  | Énoncé                                                                                  | Erreur renvoyée |
+| ------ | --------------------------------------------------------------------------------------- | --------------- |
+| **R1** | La convention doit être signée, sauf si l'étudiant travaille déjà dans l'entreprise.    | `agreement`     |
+| **R2** | La journée doit se situer dans la période du stage (début et fin inclus).               | `worked_on`     |
+| **R3** | Une seule entrée par jour et par stage.                                                 | `worked_on`     |
+| **R4** | Un stage se termine avant le 1er mai (création du stage, `InternshipController@store`). | `ends_on`       |
 
 Les règles sont des erreurs de validation (la page est réaffichée avec le message), à ne pas confondre avec les droits d'accès (403). La contrainte d'unicité `(internship_id, worked_on)` existe aussi en base comme filet de sécurité pour R3.
 
@@ -102,7 +110,8 @@ Tests, dans `tests/Feature/` :
 - `Journal/` : règles R1, R2, R3, validation des champs, pages « Mon journal » et « Encoder une journée ».
 - `Dashboard/` : requêtes agrégées du tableau de bord.
 - `InternshipListTest.php` : liste des stages (accès, recherche, filtre, tri, pagination).
-- `SeederTest.php` : données de démonstration (25 stagiaires, cas de Chloé et Quentin, R4, 3 pages).
+- `SeederTest.php` : données de démonstration (26 étudiants dont un sans stage, cas de Chloé et Quentin, R4, 3 pages).
+- `InternshipRulesTest.php` : R4 (30 avril accepté, 7 mai refusé) et scan PDF de la convention (PDF accepté, image refusée).
 - `Auth/` : connexion en français, authentification de base.
 
 ## Intégration continue
@@ -117,5 +126,6 @@ Sur `main`, aucune correction automatique n'est faite : lancez `composer lint` e
 
 ## Limites connues
 
-- Il n'y a pas encore de formulaires dans l'interface pour que le superviseur crée un étudiant ou un stage : ces actions existent côté serveur (`/superviseur/etudiants`, `POST /superviseur/stages`) et sont testées.
+- Le scan de la convention est enregistré mais pas encore téléchargeable depuis l'interface.
+- Il n'y a pas d'écran « fiche d'un stage » : la convention se signe depuis le tableau de bord.
 - La modification et la suppression d'une journée existent côté serveur (testées) mais pas encore dans l'interface.
