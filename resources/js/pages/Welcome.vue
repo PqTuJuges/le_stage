@@ -48,10 +48,14 @@ import { dashboard, login } from '@/routes';
                 <div class="rounded-lg border p-5">
                     <h2 class="mb-2 font-semibold">Pour le superviseur</h2>
                     <ul class="list-disc space-y-1 pl-5 text-sm">
-                        <li>Créer les comptes des stagiaires et leurs stages.</li>
+                        <li>
+                            Créer les comptes des stagiaires et leurs stages.
+                        </li>
                         <li>Joindre le scan de la convention et la signer.</li>
                         <li>Chercher, filtrer et trier tous les stages.</li>
-                        <li>Voir les heures de chacun sur le tableau de bord.</li>
+                        <li>
+                            Voir les heures de chacun sur le tableau de bord.
+                        </li>
                     </ul>
                 </div>
                 <div class="rounded-lg border p-5">
