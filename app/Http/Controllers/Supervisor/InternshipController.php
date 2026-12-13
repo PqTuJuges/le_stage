@@ -6,9 +6,11 @@ use App\Enums\AgreementStatus;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Internship;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -45,6 +47,20 @@ class InternshipController extends Controller
         ]);
     }
 
+    /** Formulaire « Nouveau stage » : seulement les étudiants qui n'ont pas encore de stage. */
+    public function create(): Response
+    {
+        Gate::authorize('create', Internship::class);
+
+        return Inertia::render('supervisor/InternshipCreate', [
+            'interns' => User::query()
+                ->where('role', Role::Intern)
+                ->doesntHave('internship')
+                ->orderBy('name')
+                ->get(['id', 'name']),
+        ]);
+    }
+
     public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', Internship::class);
@@ -69,7 +85,14 @@ class InternshipController extends Controller
                 }
             }],
             'already_employed' => ['boolean'],
+            'agreement_file' => ['nullable', 'file', 'mimes:pdf', 'max:5120'],
         ]);
+
+        // Scan de la convention : rangé dans storage/app/private/conventions (pas public).
+        $fichier = $request->file('agreement_file');
+        if ($fichier instanceof UploadedFile) {
+            $data['agreement_file'] = $fichier->store('conventions');
+        }
 
         Internship::create($data);
 

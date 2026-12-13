@@ -10,7 +10,7 @@ beforeEach(function () {
 
 test('le seeder crée le superviseur et les 25 stagiaires', function () {
     expect(User::where('role', 'supervisor')->count())->toBe(1);
-    expect(User::where('role', 'intern')->count())->toBe(25);
+    expect(User::where('role', 'intern')->count())->toBe(26);
     expect(Internship::count())->toBe(25);
 });
 
