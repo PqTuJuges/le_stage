@@ -71,7 +71,10 @@ const statut = (s: string) =>
     <Head title="Liste des stages" />
 
     <div class="flex flex-1 flex-col gap-6 p-4">
-        <h1 class="text-xl font-semibold">Stages</h1>
+        <div class="flex items-center justify-between">
+            <h1 class="text-xl font-semibold">Stages</h1>
+            <Button as="a" href="/superviseur/stages/creer">+ Nouveau stage</Button>
+        </div>
         <form class="flex gap-2" @submit.prevent="chercher">
             <Input
                 v-model="search"
