@@ -9,7 +9,10 @@ defineOptions({
     layout: {
         breadcrumbs: [
             { title: 'Stages', href: '/superviseur/stages' },
-            { title: 'Nouveau stagiaire', href: '/superviseur/etudiants/creer' },
+            {
+                title: 'Nouveau stagiaire',
+                href: '/superviseur/etudiants/creer',
+            },
         ],
     },
 });
@@ -42,24 +45,43 @@ function submit(): void {
 
         <div class="grid gap-2">
             <Label for="email">E-mail</Label>
-            <Input id="email" v-model="form.email" type="email" placeholder="prenom.nom@etu.example" />
+            <Input
+                id="email"
+                v-model="form.email"
+                type="email"
+                placeholder="prenom.nom@etu.example"
+            />
             <InputError :message="form.errors.email" />
         </div>
 
         <div class="grid gap-2">
             <Label for="password">Mot de passe provisoire</Label>
-            <Input id="password" v-model="form.password" type="password" autocomplete="new-password" />
+            <Input
+                id="password"
+                v-model="form.password"
+                type="password"
+                autocomplete="new-password"
+            />
             <InputError :message="form.errors.password" />
         </div>
 
         <div class="grid gap-2">
             <Label for="password_confirmation">Confirmer le mot de passe</Label>
-            <Input id="password_confirmation" v-model="form.password_confirmation" type="password" autocomplete="new-password" />
+            <Input
+                id="password_confirmation"
+                v-model="form.password_confirmation"
+                type="password"
+                autocomplete="new-password"
+            />
         </div>
 
         <div class="flex gap-2">
-            <Button type="submit" :disabled="form.processing">Créer le compte</Button>
-            <Button as="a" href="/superviseur/stages" variant="outline">Annuler</Button>
+            <Button type="submit" :disabled="form.processing"
+                >Créer le compte</Button
+            >
+            <Button as="a" href="/superviseur/stages" variant="outline"
+                >Annuler</Button
+            >
         </div>
     </form>
 </template>

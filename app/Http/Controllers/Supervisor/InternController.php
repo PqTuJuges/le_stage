@@ -16,11 +16,13 @@ use Inertia\Response;
 class InternController extends Controller
 {
     use PasswordValidationRules, ProfileValidationRules;
-        /** Formulaire « Nouveau stagiaire ». */
+
+    /** Formulaire « Nouveau stagiaire ». */
     public function create(): Response
     {
         return Inertia::render('supervisor/InternCreate');
     }
+
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([

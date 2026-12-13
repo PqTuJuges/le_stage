@@ -68,20 +68,34 @@ const statut = (s: string) =>
 </script>
 
 <template>
-
     <Head title="Liste des stages" />
 
     <div class="flex flex-1 flex-col gap-6 p-4">
         <div class="flex items-center justify-between">
             <h1 class="text-xl font-semibold">Stages</h1>
             <div class="flex gap-2">
-            <Button as="a" href="/superviseur/etudiants/creer" variant="outline">+ Nouveau stagiaire</Button>
-            <Button as="a" href="/superviseur/stages/creer">+ Nouveau stage</Button>
+                <Button
+                    as="a"
+                    href="/superviseur/etudiants/creer"
+                    variant="outline"
+                    >+ Nouveau stagiaire</Button
+                >
+                <Button as="a" href="/superviseur/stages/creer"
+                    >+ Nouveau stage</Button
+                >
             </div>
         </div>
         <form class="flex gap-2" @submit.prevent="chercher">
-            <Input v-model="search" placeholder="Rechercher un étudiant, une entreprise…" class="max-w-sm" />
-            <select v-model="status" class="rounded-md border bg-transparent px-3 text-sm" @change="chercher">
+            <Input
+                v-model="search"
+                placeholder="Rechercher un étudiant, une entreprise…"
+                class="max-w-sm"
+            />
+            <select
+                v-model="status"
+                class="rounded-md border bg-transparent px-3 text-sm"
+                @change="chercher"
+            >
                 <option value="">Convention : toutes</option>
                 <option value="signed">Signée</option>
                 <option value="pending">En attente</option>
@@ -106,7 +120,10 @@ const statut = (s: string) =>
                     <th class="cursor-pointer" @click="trier('ends_on')">
                         Fin{{ fleche('ends_on') }}
                     </th>
-                    <th class="cursor-pointer" @click="trier('agreement_status')">
+                    <th
+                        class="cursor-pointer"
+                        @click="trier('agreement_status')"
+                    >
                         Convention{{ fleche('agreement_status') }}
                     </th>
                 </tr>
@@ -117,7 +134,7 @@ const statut = (s: string) =>
                         {{ s.intern.name }}<br />
                         <span class="text-muted-foreground">{{
                             s.intern.email
-                            }}</span>
+                        }}</span>
                     </td>
                     <td>{{ s.company_name }}</td>
                     <td>{{ formatDate(s.starts_on) }}</td>
@@ -127,11 +144,26 @@ const statut = (s: string) =>
             </tbody>
         </table>
 
-        <div v-if="internships.last_page > 1" class="flex items-center gap-4 text-sm">
-            <Link v-if="internships.prev_page_url" :href="internships.prev_page_url" preserve-state>‹ précédent</Link>
-            <span>Page {{ internships.current_page }} /
-                {{ internships.last_page }}</span>
-            <Link v-if="internships.next_page_url" :href="internships.next_page_url" preserve-state>suivant ›</Link>
+        <div
+            v-if="internships.last_page > 1"
+            class="flex items-center gap-4 text-sm"
+        >
+            <Link
+                v-if="internships.prev_page_url"
+                :href="internships.prev_page_url"
+                preserve-state
+                >‹ précédent</Link
+            >
+            <span
+                >Page {{ internships.current_page }} /
+                {{ internships.last_page }}</span
+            >
+            <Link
+                v-if="internships.next_page_url"
+                :href="internships.next_page_url"
+                preserve-state
+                >suivant ›</Link
+            >
         </div>
     </div>
 </template>
