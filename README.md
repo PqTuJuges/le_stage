@@ -1,4 +1,4 @@
-# Gestion des stages
+# Suivi des stages
 
 Application web de suivi des stages étudiants.
 
@@ -17,7 +17,7 @@ Prérequis : PHP 8.4, Composer, Node 22.
 
 ```bash
 composer setup          # dépendances, .env, clé, base SQLite, migrations, build front
-php artisan migrate:fresh --seed   # base vide + comptes de démonstration
+php artisan migrate:fresh --seed   # recrée la base avec les comptes de démonstration
 composer dev            # serveur de développement
 ```
 
@@ -29,7 +29,27 @@ Comptes de démonstration (mot de passe : `password`) :
 | Étudiant            | `etudiant@example.com`    |
 | Étudiant sans stage | `sans-stage@example.com`  |
 
-Le seeder crée aussi les 24 stagiaires du tableur du client, avec l'e-mail `prénom.nom@etu.example` et le mot de passe `password`. Par exemple, `camille.rasquin@etu.example` (convention signée) ou `chloe.dethier@etu.example` (convention non revenue : l'encodage est refusé par R1).
+Le seeder crée aussi les 24 stagiaires du tableur du client, avec l'e-mail `prénom.nom@etu.example` et le mot de passe `password`. Par exemple, `camille.rasquin@etu.example` (convention signée), `chloe.dethier@etu.example` (convention non revenue : l'encodage est refusé par R1) ou `quentin.fontaine@etu.example` (pas de convention, mais déjà employé : l'encodage est accepté par R1).
+
+## Mise en ligne
+
+L'application tourne sur **http://sa656c516-3154-4f50-8bf1-7b9dd1c24a67.onlinehome.fr** (IONOS Hébergement Web Plus, mêmes comptes de démonstration).
+
+Le domaine système d'IONOS n'a pas de certificat SSL : le site est servi en HTTP. Le domaine pointe sur le dossier `le_stage/public`, ce qui garde `.env`, la base SQLite et les conventions hors d'atteinte. Sur le serveur, PHP 8.4 s'appelle `php8.4`, et Node n'est pas disponible : le front est compilé en local.
+
+Mettre le serveur à jour après une fusion dans `main` :
+
+```bash
+# Sur son PC, à jour avec main
+npm run build
+scp -r public/build UTILISATEUR@HOTE:le_stage/public/
+
+# Sur le serveur, en SSH
+cd le_stage
+git pull
+php8.4 composer.phar install --optimize-autoloader
+php8.4 artisan migrate --force
+```
 
 ## Rôles et droits
 
@@ -51,6 +71,11 @@ Où c'est implémenté :
 - `routes/web.php` : groupes `role:supervisor` (`/superviseur/...`) et `role:intern` (`/etudiant/...`).
 - `app/Http/Middleware/EnsureUserHasRole.php` : contrôle du rôle.
 - `app/Policies/` : contrôle par objet (par exemple, un étudiant ne touche pas au journal d'un autre).
+
+## Pages publiques
+
+- **Accueil** (`/`) : présentation de l'application et bouton « Se connecter » (ou « Tableau de bord » si on est connecté).
+- **À propos** (`/a-propos`) et **Mentions légales** (`/mentions-legales`), accessibles sans compte.
 
 ## Fonctionnalités étudiant
 
@@ -109,7 +134,7 @@ Tests, dans `tests/Feature/` :
 - `Roles/` : droits des superviseurs et des étudiants, avec **un test par action interdite**, plus l'accès des visiteurs.
 - `Journal/` : règles R1, R2, R3, validation des champs, pages « Mon journal » et « Encoder une journée ».
 - `Dashboard/` : requêtes agrégées du tableau de bord.
-- `InternshipListTest.php` : liste des stages (accès, recherche, filtre, tri, pagination).
+- `InternshipListTest.php` : liste des stages (accès, recherche, filtre, tri, pagination) et pages « Nouveau stage » et « Nouveau stagiaire ».
 - `SeederTest.php` : données de démonstration (26 étudiants dont un sans stage, cas de Chloé et Quentin, R4, 3 pages).
 - `InternshipRulesTest.php` : R4 (30 avril accepté, 7 mai refusé) et scan PDF de la convention (PDF accepté, image refusée).
 - `Auth/` : connexion en français, authentification de base.
