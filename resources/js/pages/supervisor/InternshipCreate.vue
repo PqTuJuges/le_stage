@@ -119,7 +119,9 @@ function submit(): void {
         </label>
 
         <div class="grid gap-2">
-            <Label for="agreement_file">Scan de la convention (PDF, 5 Mo max)</Label>
+            <Label for="agreement_file"
+                >Scan de la convention (PDF, 5 Mo max)</Label
+            >
             <input
                 id="agreement_file"
                 type="file"
@@ -131,8 +133,12 @@ function submit(): void {
         </div>
 
         <div class="flex gap-2">
-            <Button type="submit" :disabled="form.processing">Enregistrer</Button>
-            <Button as="a" href="/superviseur/stages" variant="outline">Annuler</Button>
+            <Button type="submit" :disabled="form.processing"
+                >Enregistrer</Button
+            >
+            <Button as="a" href="/superviseur/stages" variant="outline"
+                >Annuler</Button
+            >
         </div>
     </form>
 </template>

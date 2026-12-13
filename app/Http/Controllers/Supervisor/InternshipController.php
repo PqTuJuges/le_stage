@@ -34,19 +34,20 @@ class InternshipController extends Controller
         return Inertia::render('supervisor/Internships', [
             'internships' => Internship::query()
                 ->with('intern')
-                ->when($search, fn($query) => $query->where(
-                    fn($q) => $q
+                ->when($search, fn ($query) => $query->where(
+                    fn ($q) => $q
                         ->where('company_name', 'like', "%{$search}%")
-                        ->orWhereHas('intern', fn($i) => $i->where('name', 'like', "%{$search}%"))
+                        ->orWhereHas('intern', fn ($i) => $i->where('name', 'like', "%{$search}%"))
                 ))
-                ->when($status, fn($query) => $query->where('agreement_status', $status))
+                ->when($status, fn ($query) => $query->where('agreement_status', $status))
                 ->orderBy($sort, $direction)
                 ->paginate(10)
                 ->withQueryString(),
             'filters' => ['search' => $search, 'status' => $status->value ?? '', 'sort' => $sort, 'direction' => $direction],
         ]);
     }
-        /** Formulaire « Nouveau stage » : seulement les étudiants qui n'ont pas encore de stage. */
+
+    /** Formulaire « Nouveau stage » : seulement les étudiants qui n'ont pas encore de stage. */
     public function create(): Response
     {
         Gate::authorize('create', Internship::class);
@@ -59,6 +60,7 @@ class InternshipController extends Controller
                 ->get(['id', 'name']),
         ]);
     }
+
     public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', Internship::class);

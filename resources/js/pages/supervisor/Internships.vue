@@ -73,7 +73,9 @@ const statut = (s: string) =>
     <div class="flex flex-1 flex-col gap-6 p-4">
         <div class="flex items-center justify-between">
             <h1 class="text-xl font-semibold">Stages</h1>
-            <Button as="a" href="/superviseur/stages/creer">+ Nouveau stage</Button>
+            <Button as="a" href="/superviseur/stages/creer"
+                >+ Nouveau stage</Button
+            >
         </div>
         <form class="flex gap-2" @submit.prevent="chercher">
             <Input
